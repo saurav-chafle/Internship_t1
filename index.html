@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Front-End Interview - Static Build</title>
+
+  <!-- Google Fonts (swap with Figma font names if needed) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Meta for SEO/accessibility -->
+  <meta name="description" content="Pixel-focused static front-end build — semantic, responsive, and production-ready." />
+</head>
+<body>
+  <!-- Header / Hero -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="Homepage">
+        <!-- Replace with SVG logo from Figma -->
+        <img src="assets/logo.svg" alt="Company logo" class="brand-logo" />
+        <span class="brand-title">Infotech Wizard — Front-End Task</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#contact" class="btn btn-primary">Get Started</a></li>
+        </ul>
+      </nav>
+
+      <!-- Mobile nav toggle -->
+      <button class="nav-toggle" aria-expanded="false" aria-label="Open navigation">
+        <span class="hamburger"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home" role="region" aria-label="Hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <h1>Pixel-perfect & Responsive Front-End Implementation</h1>
+        <p>
+          Clean HTML, maintainable CSS, and fluid responsiveness across desktop, tablet, and mobile.
+          Replace placeholder assets with your Figma exports to match the design exactly.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#features" class="btn btn-primary">See Features</a>
+          <a href="#contact" class="btn btn-ghost">Submit Task</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <!-- Replace with a screenshot exported from Figma (desktop artboard) -->
+        <img src="assets/hero-screenshot.png" alt="Design screenshot" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Features / Cards -->
+  <section id="features" class="section features">
+    <div class="container">
+      <h2 class="section-title">What I deliver</h2>
+      <p class="section-sub">Semantic code, responsive layout and pixel matching when provided Figma assets.</p>
+
+      <div class="cards">
+        <article class="card">
+          <h3>Pixel-Perfect Layout</h3>
+          <p>Spacing, typography, and alignment closely matched to your design.</p>
+        </article>
+
+        <article class="card">
+          <h3>Fluid Responsiveness</h3>
+          <p>Breakpoints for desktop, tablet and mobile with fluid sizing techniques.</p>
+        </article>
+
+        <article class="card">
+          <h3>Clean & Commented Code</h3>
+          <p>Well-structured HTML and CSS with comments to make edits easy.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Example content area -->
+  <section id="pricing" class="section pricing">
+    <div class="container">
+      <h2 class="section-title">Delivery package</h2>
+
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h4>Starter</h4>
+          <p class="price">Free</p>
+          <ul>
+            <li>1 page static build</li>
+            <li>Responsive layout</li>
+            <li>Basic assets integration</li>
+          </ul>
+        </div>
+
+        <div class="pricing-card recommended">
+          <h4>Pro</h4>
+          <p class="price">₹999</p>
+          <ul>
+            <li>Multi-breakpoint pixel matching</li>
+            <li>SVG & font integration</li>
+            <li>Deployment instructions</li>
+          </ul>
+        </div>
+
+        <div class="pricing-card">
+          <h4>Enterprise</h4>
+          <p class="price">Contact</p>
+          <ul>
+            <li>Multiple pages</li>
+            <li>Design system & components</li>
+            <li>Accessibility audit</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Submission -->
+  <section id="contact" class="section contact">
+    <div class="container contact-grid">
+      <div>
+        <h2>Ready to submit?</h2>
+        <p>Follow the README to replace assets and deploy a live link to share with HR.</p>
+      </div>
+
+      <form class="contact-form" action="#" method="post" onsubmit="return false;">
+        <label>
+          <span class="sr-only">Name</span>
+          <input type="text" name="name" placeholder="Your name" required />
+        </label>
+
+        <label>
+          <span class="sr-only">Email</span>
+          <input type="email" name="email" placeholder="Email address" required />
+        </label>
+
+        <label>
+          <span class="sr-only">Message</span>
+          <textarea name="message" rows="4" placeholder="Message (optional)"></textarea>
+        </label>
+
+        <button class="btn btn-primary" type="submit">Save & Download ZIP</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Infotech Wizard — Front-End Interview task</p>
+      <ul class="footer-links">
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Terms</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    // Small script for header mobile toggle and year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const navToggle = document.querySelector('.nav-toggle');
+    const nav = document.querySelector('.main-nav');
+
+    if (navToggle) {
+      navToggle.addEventListener('click', function () {
+        const expanded = this.getAttribute('aria-expanded') === 'true' || false;
+        this.setAttribute('aria-expanded', !expanded);
+        nav.classList.toggle('open');
+      });
+    }
+  </script>
+</body>
+</html>
